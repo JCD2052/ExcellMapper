@@ -46,9 +46,9 @@ public class TableImpl implements ITable {
     }
 
     private List<Map<String, String>> getRawDataIfOnlyHeadersExist() {
-        return headers.stream()
-                .map(headerValue -> Map.of(String.valueOf(headers.indexOf(headerValue)), headerValue))
-                .collect(Collectors.toList());
+        return List.of(headers.stream()
+                .collect(Collectors.toMap(headerValue -> String.valueOf(headers.indexOf(headerValue)),
+                        headerValue -> headerValue)));
     }
 
     private List<String> getHeadersFromTable() {
