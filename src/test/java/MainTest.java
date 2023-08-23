@@ -1,4 +1,5 @@
 import org.jcd2052.reader.ExcelSheetReader;
+import org.jcd2052.reader.exception.EmptyTableException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import testmodels.TestModelWithColumnName;
@@ -7,11 +8,19 @@ import testmodels.TestModelWithIndex;
 import java.util.List;
 
 public class MainTest {
+    @Test(expectedExceptions = EmptyTableException.class)
+    public void emptyTableTest() {
+        new ExcelSheetReader("src/test/resources/testEmptyTable.xlsx")
+                .mapDataToObjects(TestModelWithColumnName.class);
+        Assert.fail();
+    }
+
     // need to add custom exception
     @Test(expectedExceptions = IllegalArgumentException.class)
     public void invalidStructureWithColumnNameTest() {
         new ExcelSheetReader("src/test/resources/testInvalidStructure.xlsx")
                 .mapDataToObjects(TestModelWithColumnName.class);
+        Assert.fail();
     }
 
     @Test
@@ -55,5 +64,6 @@ public class MainTest {
     public void invalidStructureWithIndexTest() {
         new ExcelSheetReader("src/test/resources/testInvalidStructure.xlsx")
                 .mapDataToObjects(TestModelWithColumnName.class);
+        Assert.fail();
     }
 }
