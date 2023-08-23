@@ -12,5 +12,5 @@ import java.lang.annotation.Target;
 public @interface ExcelCell {
     String columnName() default StringUtils.EMPTY;
 
-    int columnIndex() default 0;
+    int columnIndex() default -1;
 }

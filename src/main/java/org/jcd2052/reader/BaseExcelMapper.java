@@ -2,6 +2,7 @@ package org.jcd2052.reader;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.SneakyThrows;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.reflect.ConstructorUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.jcd2052.annotation.ExcelCell;
@@ -17,16 +18,32 @@ public class BaseExcelMapper implements IExcelMapper {
 
     @Override
     public <T> List<T> convertObject(Class<T> objectType, List<Map<String, String>> rawTableData) {
-        return rawTableData.stream().map(raw -> {
+        return rawTableData.stream().map(rawRowData -> {
                     List<Field> fields = FieldUtils.getAllFieldsList(objectType);
                     T newInstance = createObject(objectType);
                     fields.forEach(field -> {
                         if (field.isAnnotationPresent(excelAnnotationClass)) {
                             ExcelCell excelCell = field.getAnnotation(excelAnnotationClass);
+                            int excelCellIndex = excelCell.columnIndex();
+                            String excelCellColumnName = excelCell.columnName();
+                            if (excelCellIndex >= 0) {
+                                String key = List.copyOf(rawRowData.keySet()).get(excelCellIndex);
+                                String value = rawRowData.getOrDefault(key, parseObject(String.class, null));
+                                Object parsedValue = parseObject(field.getType(), value);
+                                ReflectionUtils.makeAccessible(field);
+                                ReflectionUtils.setField(field, newInstance, parsedValue);
+                            }
+                            if (!excelCellColumnName.equals(StringUtils.EMPTY)) {
+                                String value = rawRowData.getOrDefault(excelCellColumnName,
+                                        parseObject(String.class, null));
+                                Object parsedValue = parseObject(field.getType(), value);
+                                ReflectionUtils.makeAccessible(field);
+                                ReflectionUtils.setField(field, newInstance, parsedValue);
+                            }
                         }
-                        String columnName = field.isAnnotationPresent(ExcelCell.class)
-                                ? field.getAnnotation(ExcelCell.class).columnName() : field.getName();
-                        String value = raw.getOrDefault(columnName, parseObject(String.class, null));
+                        String columnName = field.getName();
+                        String key = List.copyOf(rawRowData.keySet()).get(fields.indexOf(field));
+                        String value = rawRowData.getOrDefault(columnName, rawRowData.get(key));
                         Object parsedValue = parseObject(field.getType(), value);
                         ReflectionUtils.makeAccessible(field);
                         ReflectionUtils.setField(field, newInstance, parsedValue);
