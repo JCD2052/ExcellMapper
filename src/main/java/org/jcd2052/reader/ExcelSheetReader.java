@@ -9,6 +9,7 @@ import org.jcd2052.contextprovider.ApplicationContextProvider;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 public class ExcelSheetReader {
     private final ITable table;
@@ -35,7 +36,11 @@ public class ExcelSheetReader {
     }
 
     public <T> List<T> mapDataToObjects(Class<T> targetClass) {
-        return mapper.convertObject(targetClass, table.getRawData());
+        return mapper.convertObject(targetClass, getRawData());
+    }
+
+    public List<Map<String, String>> getRawData() {
+        return table.getRawData();
     }
 
     @SneakyThrows
