@@ -4,6 +4,7 @@ import lombok.SneakyThrows;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.jcd2052.contextprovider.ApplicationContextProvider;
 
 import java.io.FileInputStream;
 import java.util.List;
@@ -12,7 +13,9 @@ public class ExcelSheetReader {
     private final Workbook workbook;
     private final Sheet sheet;
     private final ITable table;
-    private final IExcelMapper mapper;
+    private final BaseExcelMapper mapper = ApplicationContextProvider.APPLICATION_CONTEXT_PROVIDER
+            .getApplicationContext()
+            .getBean(BaseExcelMapper.class);
 
     public ExcelSheetReader(String path) {
         this(path, 0);
@@ -30,8 +33,6 @@ public class ExcelSheetReader {
         this.workbook = readFileAndGetWorkBook(path);
         this.sheet = workbook.getSheetAt(sheetIndex);
         this.table = new TableImpl(sheet);
-        this.mapper = new BaseExcelMapper();
-
     }
 
     public <T> List<T> mapDataToObjects(Class<T> targetClass) {
