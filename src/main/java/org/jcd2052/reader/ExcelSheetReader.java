@@ -7,11 +7,10 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.jcd2052.contextprovider.ApplicationContextProvider;
 
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.List;
 
 public class ExcelSheetReader {
-    private final Workbook workbook;
-    private final Sheet sheet;
     private final ITable table;
     private final BaseExcelMapper mapper = ApplicationContextProvider.APPLICATION_CONTEXT_PROVIDER
             .getApplicationContext()
@@ -21,18 +20,13 @@ public class ExcelSheetReader {
         this(path, 0);
     }
 
-//    public ExcelSheetReader(String path, String sheetName) {
-//        this.workbook = readFileAndGetWorkBook(path);
-//        int index = workbook.getSheetIndex(sheetName);
-//        this.sheet = workbook.getSheetAt(index);
-//        this.table = new TableImpl(sheet);
-//        this.mapper = new BaseExcelMapper();
-//    }
-
     private ExcelSheetReader(String path, int sheetIndex) {
-        this.workbook = readFileAndGetWorkBook(path);
-        this.sheet = workbook.getSheetAt(sheetIndex);
-        this.table = new TableImpl(sheet);
+        try (Workbook workbook = readFileAndGetWorkBook(path)) {
+            Sheet sheet = workbook.getSheetAt(sheetIndex);
+            this.table = new TableImpl(sheet);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public <T> List<T> mapDataToObjects(Class<T> targetClass) {
