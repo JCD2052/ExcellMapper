@@ -18,7 +18,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Component
-public class BaseExcelMapper {
+public class BaseExcelMapper implements IExcelMapper {
     private final List<IFieldProcess> baseFieldProcessors;
 
     @Autowired
@@ -44,7 +44,7 @@ public class BaseExcelMapper {
         }).collect(Collectors.toList());
     }
 
-    private static <T> T createObject(Class<T> objectType) {
+    public <T> T createObject(Class<T> objectType) {
         try {
             return ConstructorUtils.invokeConstructor(objectType);
         } catch (NoSuchMethodException | IllegalAccessException |

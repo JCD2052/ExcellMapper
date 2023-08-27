@@ -12,15 +12,20 @@ import java.util.List;
 
 public class ExcelSheetReader {
     private final ITable table;
-    private final BaseExcelMapper mapper = ApplicationContextProvider.APPLICATION_CONTEXT_PROVIDER
-            .getApplicationContext()
-            .getBean(BaseExcelMapper.class);
+    private final IExcelMapper mapper;
 
     public ExcelSheetReader(String path) {
-        this(path, 0);
+        this(path, ApplicationContextProvider.APPLICATION_CONTEXT_PROVIDER
+                .getApplicationContext()
+                .getBean(BaseExcelMapper.class));
     }
 
-    private ExcelSheetReader(String path, int sheetIndex) {
+    public ExcelSheetReader(String path, IExcelMapper mapper) {
+        this(path, 0, mapper);
+    }
+
+    private ExcelSheetReader(String path, int sheetIndex, IExcelMapper mapper) {
+        this.mapper = mapper;
         try (Workbook workbook = readFileAndGetWorkBook(path)) {
             Sheet sheet = workbook.getSheetAt(sheetIndex);
             this.table = new TableImpl(sheet);
