@@ -1,7 +1,7 @@
-package org.jcd2052.reader.mapper.process.annotationprocess;
+package org.jcd2052.reader.mapper.processor.annotationprocess;
 
 import org.jcd2052.annotation.ExcelCell;
-import org.jcd2052.reader.mapper.process.IFieldProcess;
+import org.jcd2052.reader.mapper.processor.IFieldProcess;
 
 import java.lang.reflect.Field;
 import java.util.function.Predicate;

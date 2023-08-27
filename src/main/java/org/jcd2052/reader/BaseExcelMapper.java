@@ -4,7 +4,7 @@ import org.apache.commons.lang3.reflect.ConstructorUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.jcd2052.reader.exception.NoDefaultConstructorException;
 import org.jcd2052.reader.mapper.RawRowParser;
-import org.jcd2052.reader.mapper.process.IFieldProcess;
+import org.jcd2052.reader.mapper.processor.IFieldProcess;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ReflectionUtils;

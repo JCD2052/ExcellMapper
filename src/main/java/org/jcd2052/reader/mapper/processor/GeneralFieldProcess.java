@@ -1,4 +1,4 @@
-package org.jcd2052.reader.mapper.process;
+package org.jcd2052.reader.mapper.processor;
 
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.jcd2052.reader.mapper.RawRowParser;

@@ -1,11 +1,11 @@
-package org.jcd2052.reader.mapper.process.annotationprocess;
+package org.jcd2052.reader.mapper.processor.annotationprocess;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jcd2052.annotation.ExcelCell;
 import org.jcd2052.reader.exception.NoColumnWithIndexException;
 import org.jcd2052.reader.exception.NoColumnWithNameException;
 import org.jcd2052.reader.mapper.RawRowParser;
-import org.jcd2052.reader.mapper.process.IFieldProcess;
+import org.jcd2052.reader.mapper.processor.IFieldProcess;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
