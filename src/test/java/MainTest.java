@@ -15,25 +15,18 @@ public class MainTest {
     public void emptyTableTest() {
         new ExcelSheetReader("src/test/resources/testEmptyTable.xlsx")
                 .mapDataToObjects(TestModelWithColumnName.class);
-        Assert.fail();
     }
 
     @Test(expectedExceptions = NoColumnWithNameException.class)
     public void invalidStructureWithColumnNameTest() {
         new ExcelSheetReader("src/test/resources/testInvalidStructure.xlsx")
                 .mapDataToObjects(TestModelWithColumnName.class);
-        Assert.fail();
     }
 
     @Test(expectedExceptions = NoColumnWithNameException.class)
     public void validDataNoHeadersWithColumnNameTest() {
-        List<TestModelWithColumnName> actual =
-                new ExcelSheetReader("src/test/resources/testNoHeadersValidStructure.xlsx")
-                        .mapDataToObjects(TestModelWithColumnName.class);
-        System.out.println(actual);
-        List<TestModelWithColumnName> expected =
-                List.of(new TestModelWithColumnName(1, 2.0, "qwerty"));
-        Assert.assertEquals(actual, expected);
+        new ExcelSheetReader("src/test/resources/testNoHeadersValidStructure.xlsx")
+                .mapDataToObjects(TestModelWithColumnName.class);
     }
 
     @Test
@@ -77,13 +70,11 @@ public class MainTest {
     public void invalidStructureWithIndexTest() {
         new ExcelSheetReader("src/test/resources/testInvalidStructure.xlsx")
                 .mapDataToObjects(TestModelWithIndex.class);
-        Assert.fail();
     }
 
     @Test(expectedExceptions = NoDefaultConstructorException.class)
     public void validStructureWithoutNoArgsConstructor() {
         new ExcelSheetReader("src/test/resources/testMultipleColumnsWithHeadersValidStructure.xlsx")
                 .mapDataToObjects(TestModelWithWithoutNoArgsConstructor.class);
-        Assert.fail();
     }
 }
