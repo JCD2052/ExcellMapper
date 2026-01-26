@@ -1,15 +1,14 @@
-package org.jcd2052.reader.mapper.processor;
+package org.jcd2052.reader.mapper.processor.annotationprocessor;
 
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.jcd2052.reader.mapper.RawRowParser;
-import org.springframework.stereotype.Component;
+import org.jcd2052.reader.mapper.processor.IFieldProcessor;
 
 import java.lang.reflect.Field;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-@Component
-public class GeneralFieldProcess implements IFieldProcess {
+public class GeneralFieldProcessor implements IFieldProcessor {
     @Override
     public Predicate<Field> getFilter() {
         return field -> field.getDeclaredAnnotations().length == 0;

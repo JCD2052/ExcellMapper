@@ -31,7 +31,8 @@ public class TableImpl implements ITable {
         if (rows.size() <= 1) {
             return getRawDataIfOnlyHeadersExist();
         } else {
-            return rows.subList(1, rows.size()).stream()
+            return rows.subList(1, rows.size())
+                    .stream()
                     .map(row -> headers.stream()
                             .collect(Collectors.toMap(columnName -> columnName, getCellToMapMapper(row))))
                     .collect(Collectors.toList());
