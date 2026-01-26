@@ -4,9 +4,7 @@ import org.apache.commons.lang3.reflect.ConstructorUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.jcd2052.reader.exception.NoDefaultConstructorException;
 import org.jcd2052.reader.mapper.RawRowParser;
-import org.jcd2052.reader.mapper.processor.IFieldProcess;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.jcd2052.reader.mapper.processor.IFieldProcessor;
 import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
@@ -17,12 +15,10 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-@Component
 public class BaseExcelMapper implements IExcelMapper {
-    private final List<IFieldProcess> baseFieldProcessors;
+    private final List<IFieldProcessor> baseFieldProcessors;
 
-    @Autowired
-    public BaseExcelMapper(List<IFieldProcess> baseFieldProcessors) {
+    public BaseExcelMapper(List<IFieldProcessor> baseFieldProcessors) {
         this.baseFieldProcessors = baseFieldProcessors;
     }
 

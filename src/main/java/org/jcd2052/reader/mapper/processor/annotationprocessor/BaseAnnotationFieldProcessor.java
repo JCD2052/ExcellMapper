@@ -1,12 +1,12 @@
-package org.jcd2052.reader.mapper.processor.annotationprocess;
+package org.jcd2052.reader.mapper.processor.annotationprocessor;
 
 import org.jcd2052.annotation.ExcelCell;
-import org.jcd2052.reader.mapper.processor.IFieldProcess;
+import org.jcd2052.reader.mapper.processor.IFieldProcessor;
 
 import java.lang.reflect.Field;
 import java.util.function.Predicate;
 
-abstract class BaseAnnotationFieldProcess implements IFieldProcess {
+abstract class BaseAnnotationFieldProcessor implements IFieldProcessor {
     private static final Class<ExcelCell> EXCEL_CELL_CLASS = ExcelCell.class;
 
     @Override

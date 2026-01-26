@@ -1,18 +1,16 @@
-package org.jcd2052.reader.mapper.processor.annotationprocess;
+package org.jcd2052.reader.mapper.processor.annotationprocessor;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jcd2052.annotation.ExcelCell;
 import org.jcd2052.reader.exception.NoColumnWithIndexException;
 import org.jcd2052.reader.exception.NoColumnWithNameException;
 import org.jcd2052.reader.mapper.RawRowParser;
-import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-@Component
-public class ColumnNameAnnotationProcess extends BaseAnnotationFieldProcess {
+public class ColumnNameAnnotationProcessor extends BaseAnnotationFieldProcessor {
     @Override
     public Predicate<Field> getFilter() {
         return super.getFilter().and(field -> !getExcelCellAnnotation(field).columnName()
